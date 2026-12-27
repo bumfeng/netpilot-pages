@@ -1,0 +1,1034 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "updated": "2026-12-27",
+  "summary": "新增东土工业交换机、园区交换机和多品牌安装及配置资料",
+  "entries": [
+    {
+      "id": "old0",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科 · 中文导读",
+      "title": "VLAN 划分与端口标签",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/VLAN.html",
+      "notes": [
+        [
+          "VLAN 和子网有什么区别？",
+          "VLAN 按二层广播域划分网络，子网按三层 IP 前缀划分地址。常见设计中每个 VLAN 配一个子网。把两台电脑改到同一网段，不能打通两个彼此隔离的 VLAN。"
+        ],
+        [
+          "Access、Trunk 与 Hybrid",
+          "Access 常连接普通终端，无标签帧按端口的 PVID 归类。Trunk 可承载多个 VLAN，默认 VLAN 和允许列表需要分别核对。Hybrid 可以按 VLAN 决定出方向是否携带标签，常用于混合接入。"
+        ],
+        [
+          "跨交换机通信",
+          "例如两端办公电脑都接入 VLAN 10，中间经过两台交换机。先检查终端端口归属，再逐段核对上联口是否放行 VLAN 10。若需访问 VLAN 20，还要有可用的三层网关，如 VLANIF 接口。"
+        ],
+        [
+          "核对结果",
+          "在常见 VRP 设备上，display vlan 10 可查看成员端口和标签状态。配置前后都应确认上联链路的现有业务。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "old1",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科 · 中文导读",
+      "title": "生成树与根桥选择",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/STP.html",
+      "notes": [
+        [
+          "为什么有端口不转发？",
+          "冗余链路可能形成二层环路。生成树保留一条无环路径，把部分端口置于非转发状态，主路径失效后再重新收敛。不要仅因端口处于 Discarding 就强制打开。"
+        ],
+        [
+          "根桥怎么选？",
+          "先比较桥 ID，数值较小者优先。相同实例内优先级相同时再比较 MAC 地址。非根交换机依据路径开销等信息选择根端口。"
+        ],
+        [
+          "STP、RSTP 和 MSTP",
+          "RSTP 缩短拓扑变化后的收敛时间。MSTP 能把多组 VLAN 映射到不同实例。检查同一区域内的域名、修订级别和 VLAN 映射是否一致，再用 display stp brief 核对角色和状态。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "old2",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科 · 中文导读",
+      "title": "链路聚合与 Eth-Trunk",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/LACP.html",
+      "notes": [
+        [
+          "聚合组与协议",
+          "聚合组 LAG 把多个物理接口组成一个逻辑接口。华为常称为 Eth-Trunk。LACP 用于两端协商哪些接口能够作为活动成员。"
+        ],
+        [
+          "成员口未选中",
+          "检查两端的聚合模式、成员口速率和双工方式，确认各链路都连到了预期的对端逻辑设备。通过 display eth-trunk 1 查看组 1 的成员状态。"
+        ],
+        [
+          "带宽如何分配？",
+          "流量通常按地址或端口等字段散列到成员链路。多条链路能增加总吞吐量，单条会话仍可能只使用一个成员口。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "old3",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科 · 中文导读",
+      "title": "DHCP 地址分配与中继",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/DHCP.html",
+      "notes": [
+        [
+          "首次获取地址",
+          "终端先发送 Discover 寻找服务器，服务器用 Offer 提议地址。终端发送 Request 表示选择，服务器再用 ACK 确认租约。"
+        ],
+        [
+          "跨网段分配",
+          "广播默认不会穿越三层边界。服务器位于其他网段时，通常在用户网关处设置 DHCP 中继，由中继向服务器递交请求，并提供地址池选择所需的网段信息。"
+        ],
+        [
+          "有地址但不能访问业务",
+          "依次核对租约中的掩码、默认网关和 DNS。若取得了错误网段的地址，检查接入口 VLAN、网关中继和服务器地址池是否对应。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "old4",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科 · 中文导读",
+      "title": "OSPF 区域与路由计算",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/OSPF.html",
+      "notes": [
+        [
+          "邻居与邻接",
+          "路由器通过 Hello 发现邻居，建立邻接后同步链路状态数据库。广播网络中的两个非指定路由器之间保持 2-Way 可能是正常情况。"
+        ],
+        [
+          "区域设计",
+          "Area 0 是骨干区域。区域边界路由器连接不同区域。规划时先标出骨干路径、区域边界和各网段的归属。"
+        ],
+        [
+          "选路与核对",
+          "同一区域内，设备基于链路开销计算最短路径。可用 display ospf peer brief 核对邻居状态，再检查路由表中安装的前缀、下一跳和出接口。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "old5",
+      "brand": "华为 Huawei",
+      "model": "S5735-L · A2 型号对照",
+      "title": "CloudEngine S5735-L 端口选型",
+      "kind": "产品资料",
+      "url": "https://e.huawei.com/cn/products/switches/campus-switches/s5735-l",
+      "notes": [
+        [
+          "24 口机型",
+          "S5735-L24P4S-A2 和 S5735-L24P4X-A2 都有 24 个千兆电口。前者搭配 4 个千兆 SFP，后者搭配 4 个万兆 SFP+。"
+        ],
+        [
+          "48 口机型",
+          "S5735-L48T4S-A2 配 48 个千兆电口和 4 个千兆 SFP。S5735-L48T4X-A2 的 4 个上联口为万兆 SFP+。"
+        ],
+        [
+          "套用模板前",
+          "核对完整型号、堆叠成员号和接口类型。本工具的批量端口模板使用 GigabitEthernet，请勿直接套用到万兆上联。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "old6",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX · 6W100",
+      "title": "二层技术 · 以太网交换配置指导",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/Service/Document_Software/Document_Center/Switches/Catalog/S5130/S5130-EI/Configure/Operation_Manual/H3C_S5130-EI_CG-35XX/03/",
+      "notes": [
+        [
+          "端口配置要点",
+          "Access 接口使用 port access vlan 指定归属。Trunk 的 PVID 与允许通过的 VLAN 列表是两项不同设置。修改 PVID 后，仍要确认 port trunk permit vlan 的列表包含该 VLAN。"
+        ]
+      ],
+      "topics": [
+        "以太网接口",
+        "MAC 地址表",
+        "链路聚合",
+        "生成树 STP",
+        "生成树配置",
+        "VLAN 与端口类型",
+        "VLAN 配置实例",
+        "VLAN 映射"
+      ]
+    },
+    {
+      "id": "old7",
+      "brand": "思科 Cisco",
+      "model": "Catalyst 9200 · IOS XE Dublin 17.12.x · 英文",
+      "title": "VLAN Configuration Guide",
+      "kind": "配置指南",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-12/configuration_guide/vlan/b_1712_vlan_9200_cg.pdf",
+      "notes": [
+        [
+          "阅读提示",
+          "第 2 章介绍创建 VLAN 和接入口归属，第 4 章介绍 Trunk。switchport trunk allowed vlan 直接指定列表会替换原列表，需要保留原有 VLAN 时先核对 add 的用法。"
+        ]
+      ],
+      "topics": [
+        "VTP",
+        "VLAN 基础",
+        "创建 VLAN",
+        "Access 端口",
+        "语音 VLAN",
+        "Trunk 干道",
+        "允许列表",
+        "Native VLAN",
+        "Private VLAN"
+      ]
+    },
+    {
+      "id": "old8",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S29 · RGOS 11.4(1)B74P22 · V1.0",
+      "title": "系统配置指南",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/931013",
+      "notes": [
+        [
+          "阅读提示",
+          "新手先了解视图切换和命令补全，再阅读基础管理。PoE 章节适用于支持供电的机型，确认整机功率预算和单端口能力。"
+        ]
+      ],
+      "topics": [
+        "命令行界面",
+        "基础管理",
+        "LINE",
+        "系统日志",
+        "模块热插拔",
+        "PoE 供电"
+      ]
+    },
+    {
+      "id": "old9",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S29 · RGOS 11.4(1)B74P22 · V1.0",
+      "title": "以太网交换配置指南",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/931013",
+      "notes": [
+        [
+          "阅读提示",
+          "普通终端接入请查第 4 章。多条物理上联聚合请查第 3 章，再对照第 9 章检查生成树设计。"
+        ]
+      ],
+      "topics": [
+        "接口",
+        "MAC 地址",
+        "Aggregate Port 链路聚合",
+        "VLAN 与 Trunk",
+        "MAC VLAN",
+        "Private VLAN",
+        "Voice VLAN",
+        "MSTP",
+        "GVRP"
+      ]
+    },
+    {
+      "id": "old10",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S29 · RGOS 11.4(1)B74P22 · V1.0",
+      "title": "IP 路由配置指南",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/931013",
+      "notes": [
+        [
+          "阅读提示",
+          "IPv4 OSPF 和 IPv6 OSPF 分册内分别介绍。路由能力因型号和软件版本而异，请先查看相应章节的功能限制。"
+        ]
+      ],
+      "topics": [
+        "RIP",
+        "OSPFv2",
+        "OSPFv3",
+        "RIPng",
+        "路由管理",
+        "路由策略"
+      ]
+    },
+    {
+      "id": "old11",
+      "brand": "中兴 ZTE",
+      "model": "中兴技术支持 · 资料索引",
+      "title": "ZXR10 交换机手册查找指南",
+      "kind": "资料目录",
+      "url": "https://support.zte.com.cn/",
+      "notes": [
+        [
+          "确认设备信息",
+          "先记录机身标牌上的完整型号及运行软件版本。例如 ZXR10 交换机和 ZXA10 接入设备属于不同产品线，不能只按品牌套用配置。"
+        ],
+        [
+          "在官方门户查找",
+          "打开下方中兴技术支持网站，按完整型号检索“配置指导”“命令参考”或“硬件安装手册”。涉及端口编号时查看硬件说明，核对参数范围时查命令参考。部分资料需要厂商账号。"
+        ],
+        [
+          "收录状态",
+          "目前仅提供检索指引，尚未收录中兴原厂手册或配置模板。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "SICOM3000A",
+      "brand": "东土 Kyland",
+      "model": "SICOM3000A",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM3000A.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "导轨式二层网管型。先核对端口组合和光模块。排查环网时，先区分 DT-Ring、DRP/DHP 与生成树，记录当前阻塞端口再决定如何调整。"
+        ],
+        [
+          "硬件安装 V1.2",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V1.1",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "SICOM3000A-LITE",
+      "brand": "东土 Kyland",
+      "model": "SICOM3000A-LITE",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM3000ALITE.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "低功耗导轨机型。下载区的 Web 手册文件名使用 SICOM3000A，请以 LITE 页面所列版本为准。"
+        ],
+        [
+          "硬件安装 V1.0",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V1.0",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "SICOM3000",
+      "brand": "东土 Kyland",
+      "model": "SICOM3000 V2.1",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM3000.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "8+2G 导轨机型。Web 文档也列出 SICOM3009A、3306、3216 和 KIEN7009，查功能表时注意型号差异。"
+        ],
+        [
+          "硬件安装 V1.0",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V1.3",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "SICOM3024P",
+      "brand": "东土 Kyland",
+      "model": "SICOM3024P V3.1",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM3024P.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "机架式 24+4G。Web 手册覆盖 V3.1 与 V4.0，并列出 SICOM3048、SICOM3024 V3.1。这里的硬件安装手册仅标注 V3.1。"
+        ],
+        [
+          "硬件安装 V2.8",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V2.3",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "SICOM2024M",
+      "brand": "东土 Kyland",
+      "model": "SICOM2024M V4.0",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM2024M.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "28 口机架式二层设备。核对电源规格与端口面板图后，再按实际接口编号规划接入和上联。"
+        ],
+        [
+          "硬件安装 V1.0",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V1.0",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "SICOM3416G",
+      "brand": "东土 Kyland",
+      "model": "SICOM3416G",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM3416G.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "二层导轨机型，12G + 4×10G。与三层 SICOM6416G 共用手册，不能仅凭相同的接口数量推断路由功能。"
+        ],
+        [
+          "硬件安装 V1.0",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V1.0",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "SICOM6416G",
+      "brand": "东土 Kyland",
+      "model": "SICOM6416G",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM6416G.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "三层导轨机型，12G + 4×10G。与 SICOM3416G 共用手册。先分清二层转发和三层网关需求。"
+        ],
+        [
+          "硬件安装 V1.0",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V1.0",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "SICOM3432G",
+      "brand": "东土 Kyland",
+      "model": "SICOM3432G",
+      "title": "工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM3432G.html#download",
+      "notes": [
+        [
+          "机型识别",
+          "机架式二层设备。安装手册与 SICOM6432G 共用。核对实际机型是全千兆还是含万兆上联的组合。"
+        ],
+        [
+          "硬件安装 V1.0",
+          "在官网 Download 区查 Hardware Installation Manual。现场接线前依次核对接地、输入电压、端子定义和光纤收发方向。"
+        ],
+        [
+          "Web 操作 V1.0",
+          "在同一页找 Web Operation Manual。记录当前管理地址、VLAN 与环网角色，保留原配置。部分文件需厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "硬件安装",
+        "Web 管理",
+        "环网"
+      ]
+    },
+    {
+      "id": "h1",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科",
+      "title": "LLDP 邻居发现",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/LLDP.html",
+      "notes": [
+        [
+          "阅读要点",
+          "对照本地端口、远端设备标识和远端端口，整理链路表。没有邻居记录时，先核对双方 LLDP 发送和接收状态。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "h3",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科",
+      "title": "PoE 以太网供电",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/PoE.html",
+      "notes": [
+        [
+          "阅读要点",
+          "区分供电端 PSE 与受电端 PD。核对单端口供电标准和整机预算，预留终端启动时的峰值功率。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "h4",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科",
+      "title": "VRRP 网关冗余",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/VRRP.html",
+      "notes": [
+        [
+          "阅读要点",
+          "核对虚拟 IP、备份组编号和主备角色。优先级、抢占与链路跟踪都会影响切换结果。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "h5",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科",
+      "title": "VXLAN 与 VLAN",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/VXLAN.html",
+      "notes": [
+        [
+          "阅读要点",
+          "VTEP 负责隧道端点的封装与解封装。检查 VNI 映射前，先确认底层网络可达和 MTU 余量。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "ha5",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX",
+      "title": "CLI 命令行",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413068_30005_0.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "先辨认当前视图，再查命令帮助、补全和历史记录。命令可用性还受用户角色约束。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "hc1",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX",
+      "title": "以太网接口",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413085_30005_0.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "逐项检查物理链路、协商速率与双工设置，再检查接口计数器是否持续增长。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "hc2",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX",
+      "title": "链路聚合 LACP",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413089_30005_0.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "对照聚合接口和成员口，检查两端聚合模式、成员速率及选中状态。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "hc3",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX",
+      "title": "生成树 STP / MSTP",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413091_30005_0.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "从根桥、实例映射和端口角色定位阻塞原因。区域名称、修订级别及映射需一致。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "hc4",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX",
+      "title": "VLAN 与端口类型",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413093_30005_0.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "区分 Access、Trunk 与 Hybrid 的出方向标签行为。PVID 与放行列表分别核对。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "hc5",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX",
+      "title": "LLDP 邻居信息",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413097_30005_0.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "用本地端口与邻居端口建立对应关系，结合邻居信息老化时间排查旧记录。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "g1",
+      "brand": "华三 H3C",
+      "model": "S5130S-EI",
+      "title": "Comware 配置调测目录",
+      "kind": "资料目录",
+      "url": "https://www.h3c.com/cn/Service/Document_Software/Document_Center/Switches/Catalog/S5130/S5130S-EI/Default.htm?subcategory=248538",
+      "notes": [
+        [
+          "阅读要点",
+          "按软件 Release 选择配置指导，再查二层技术、IP 业务和对应命令参考。完整型号后缀也要一致。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "g2",
+      "brand": "华三 H3C",
+      "model": "S5560X-EI",
+      "title": "Comware 配置调测目录",
+      "kind": "资料目录",
+      "url": "https://www.h3c.com/cn/Service/Document_Software/Document_Center/Switches/Catalog/S5560/S5560X-EI/Default.htm?subcategory=238477",
+      "notes": [
+        [
+          "阅读要点",
+          "按软件 Release 选择配置指导，再查二层技术、IP 业务和对应命令参考。完整型号后缀也要一致。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "g3",
+      "brand": "华三 H3C",
+      "model": "S6520X-EI",
+      "title": "Comware 配置调测目录",
+      "kind": "资料目录",
+      "url": "https://www.h3c.com/cn/Service/Document_Software/Document_Center/Switches/Catalog/S6500/S6520X-EI/Default.htm?subcategory=272406",
+      "notes": [
+        [
+          "阅读要点",
+          "按软件 Release 选择配置指导，再查二层技术、IP 业务和对应命令参考。完整型号后缀也要一致。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "cm",
+      "brand": "思科 Cisco",
+      "model": "Catalyst 9300 · IOS XE 17.12.x",
+      "title": "命令参考 · Command Reference",
+      "kind": "命令参考",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/command_reference/b_1712_9300_cr.html",
+      "notes": [
+        [
+          "阅读要点",
+          "按命令所在视图查语法、默认行为与版本说明。变更前核对设备型号、接口名称以及特性限制。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "c9500",
+      "brand": "思科 Cisco",
+      "model": "Catalyst 9500 · IOS XE 26.x.x",
+      "title": "二层交换 · Layer 2",
+      "kind": "配置指南",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/26-x/configuration_guide/lyr2/b_26x_lyr2_9500_cg.html",
+      "notes": [
+        [
+          "阅读要点",
+          "检查生成树根桥、接口角色和 EtherChannel 成员的一致性。核对软件分支后再查功能限制。"
+        ]
+      ],
+      "topics": [
+        "STP",
+        "EtherChannel"
+      ]
+    },
+    {
+      "id": "p1",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S29 · RGOS 11.4(1)B74P23 · V1.0",
+      "title": "系统与网络配置",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/931619",
+      "notes": [
+        [
+          "阅读要点",
+          "先选择对应的配置分册，再核对适用型号和默认参数。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "p2",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S29 · RGOS 11.4(1)B74P23 · V1.0",
+      "title": "Web 管理手册",
+      "kind": "操作手册",
+      "url": "https://www.ruijie.com.cn/fw/wd/931606",
+      "notes": [
+        [
+          "阅读要点",
+          "查找管理入口和端口页面时，请核对实际 Web 版本。调整管理 VLAN 前先确认备用管理路径。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "p3",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S29 · RGOS 11.4(1)B74P23 · V1.0",
+      "title": "RGOS 命令参考",
+      "kind": "命令参考",
+      "url": "https://www.ruijie.com.cn/fw/wd/931618",
+      "notes": [
+        [
+          "阅读要点",
+          "与 P23 配置指南配合查阅，先对照命令模式，再确认参数范围和缺省值。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "doc1",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6120 / S6100",
+      "title": "交换机配置指南 · RGOS 12.6(4)B0102、P1、P2",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/930447",
+      "notes": [
+        [
+          "阅读要点",
+          "对照文档标题中的完整软件分支和补丁号。按端口类型、VLAN、链路聚合及生成树分册检查配置，跨型号使用前核对支持范围。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "doc2",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6150-X / S5760-X / S5310-E / S5300-E / S5750-X",
+      "title": "交换机配置指南 · RGOS 12.6(4) · 多分支",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/931113",
+      "notes": [
+        [
+          "阅读要点",
+          "对照文档标题中的完整软件分支和补丁号。按端口类型、VLAN、链路聚合及生成树分册检查配置，跨型号使用前核对支持范围。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "doc4",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S5315-E",
+      "title": "交换机配置指南 · RGOS 12.6(4)B0703、P1、P2",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/930445",
+      "notes": [
+        [
+          "阅读要点",
+          "对照文档标题中的完整软件分支和补丁号。按端口类型、VLAN、链路聚合及生成树分册检查配置，跨型号使用前核对支持范围。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "doc5",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6120-L",
+      "title": "交换机配置指南 · RGOS 12.4(1)B0101",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/88067",
+      "notes": [
+        [
+          "阅读要点",
+          "对照文档标题中的完整软件分支和补丁号。按端口类型、VLAN、链路聚合及生成树分册检查配置，跨型号使用前核对支持范围。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "oui",
+      "brand": "普联 TP-Link Omada",
+      "model": "Omada 网管交换机",
+      "title": "按 OUI 识别终端并划分 VLAN",
+      "kind": "配置指南",
+      "url": "https://support.omadanetworks.com/us/document/126273/",
+      "notes": [
+        [
+          "阅读要点",
+          "OUI 是 MAC 地址的一部分。先核对终端实际使用的地址前缀，不能把 OUI 匹配当作身份验证。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "tp1",
+      "brand": "普联 TP-Link Omada",
+      "model": "Omada 网管交换机",
+      "title": "Voice VLAN 语音接入",
+      "kind": "配置指南",
+      "url": "https://support.omadanetworks.com/us/document/13216/",
+      "notes": [
+        [
+          "阅读要点",
+          "核对电话机发送的标签、语音 VLAN ID 和接入口的数据 VLAN；再确认上联允许两个业务网段。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "tp2",
+      "brand": "普联 TP-Link Omada",
+      "model": "Omada 网管交换机",
+      "title": "管理 VLAN 迁移",
+      "kind": "配置指南",
+      "url": "https://support.omadanetworks.com/us/document/110372/",
+      "notes": [
+        [
+          "阅读要点",
+          "先确认控制器与交换机新管理地址之间的路径可达，检查 DHCP 和上联放行后再迁移。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "tp",
+      "brand": "普联 TP-Link Omada",
+      "model": "TL-SG2008",
+      "title": "型号支持与下载",
+      "kind": "资料目录",
+      "url": "https://www.tp-link.com/us/support/download/tl-sg2008/",
+      "notes": [
+        [
+          "阅读要点",
+          "按铭牌硬件版本选择对应安装指南，核对地区和工作模式。独立管理与控制器管理的入口不同。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "jt",
+      "brand": "瞻博 Juniper",
+      "model": "EX2300 · Junos",
+      "title": "系统概览与硬件识别",
+      "kind": "硬件手册",
+      "url": "https://www.juniper.net/documentation/us/en/hardware/ex2300/topics/topic-map/ex2300-system-overview.html",
+      "notes": [
+        [
+          "阅读要点",
+          "先在型号表中找到精确后缀，再按前后面板图定位上联、管理口和供电接口。确认端口编号与实际布线一致。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "ex",
+      "brand": "瞻博 Juniper",
+      "model": "EX3400 · Junos",
+      "title": "系统概览与硬件识别",
+      "kind": "硬件手册",
+      "url": "https://www.juniper.net/documentation/us/en/hardware/ex3400/topics/topic-map/ex3400-system-overview.html",
+      "notes": [
+        [
+          "阅读要点",
+          "先在型号表中找到精确后缀，再按前后面板图定位上联、管理口和供电接口。确认端口编号与实际布线一致。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "aos",
+      "brand": "安移通 Aruba",
+      "model": "6300 / 6400 · AOS-CX 10.13",
+      "title": "二层桥接 · Layer-2 Bridging",
+      "kind": "配置指南",
+      "url": "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/l2_bridging_6300-6400/Content/home.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "按机型和版本选择桥接指南，核对生成树模式、端口角色和防环配置。AOS-CX 与旧版 ArubaOS-Switch 语法不同。"
+        ]
+      ],
+      "topics": [
+        "STP",
+        "MSTP"
+      ]
+    },
+    {
+      "id": "ar2",
+      "brand": "安移通 Aruba",
+      "model": "4100i / 6000 / 6100 / 6200 · AOS-CX 10.13",
+      "title": "二层桥接 · Layer-2 Bridging",
+      "kind": "配置指南",
+      "url": "https://arubanetworking.hpe.com/techdocs/AOS-CX/10.13/HTML/l2_bridging_4100i-6000-6100-6200/Content/home.htm",
+      "notes": [
+        [
+          "阅读要点",
+          "按机型和版本选择桥接指南，核对生成树模式、端口角色和防环配置。AOS-CX 与旧版 ArubaOS-Switch 语法不同。"
+        ]
+      ],
+      "topics": [
+        "STP",
+        "MSTP"
+      ]
+    },
+    {
+      "id": "xt",
+      "brand": "Arista",
+      "model": "EOS 4.37.1F",
+      "title": "Virtual LANs · VLAN",
+      "kind": "配置指南",
+      "url": "https://www.arista.com/en/um-eos/eos-virtual-lans-vlans",
+      "notes": [
+        [
+          "阅读要点",
+          "查看 VLAN 成员关系、接入端口和 Trunk 的原生 VLAN。调整放行列表时要区分追加和整体替换。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "ub",
+      "brand": "优倍快 Ubiquiti UniFi",
+      "model": "USW-Pro-24-POE",
+      "title": "快速安装与 PoE 接线",
+      "kind": "硬件手册",
+      "url": "https://dl.ui.com/qsg/USW-Pro-24-POE/USW-Pro-24-POE_EN.html",
+      "notes": [
+        [
+          "阅读要点",
+          "通过面板图确认供电端口、光口和指示灯含义。按该型号的功率表核对受电设备，再接入 UniFi 管理。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "us",
+      "brand": "优倍快 Ubiquiti UniFi",
+      "model": "USW-24-POE",
+      "title": "快速安装与 PoE 接线",
+      "kind": "硬件手册",
+      "url": "https://dl.ui.com/qsg/USW-24-POE/USW-24-POE_EN.html",
+      "notes": [
+        [
+          "阅读要点",
+          "通过面板图确认供电端口、光口和指示灯含义。按该型号的功率表核对受电设备，再接入 UniFi 管理。"
+        ]
+      ],
+      "topics": []
+    },
+    {
+      "id": "dld",
+      "brand": "友讯 D-Link",
+      "model": "DGS-1210 系列",
+      "title": "Smart Managed 规格表 · PDF",
+      "kind": "产品资料",
+      "url": "https://www.dlink.com/en/-/media/product-pages/dgs/1210/dgs1210seriesfxdatasheetv13ww.pdf",
+      "notes": [
+        [
+          "阅读要点",
+          "对比各型号的电口、SFP 和 PoE 规格，按具体硬件修订版另查对应固件手册。"
+        ]
+      ],
+      "topics": []
+    }
+  ]
+}
