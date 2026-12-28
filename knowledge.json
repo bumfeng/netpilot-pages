@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 1,
-  "updated": "2026-12-27",
-  "summary": "新增东土工业交换机、园区交换机和多品牌安装及配置资料",
+  "revision": 2,
+  "updated": "2026-12-28",
+  "summary": "新增东土 SICOM6800-D 手册目录及 SICOM3000L 选型、锐捷 B0103、思科 C9500 命令参考等 19 条资料，补全锐捷 B0102 补丁版本",
   "entries": [
     {
       "id": "old0",
@@ -787,8 +787,8 @@
     {
       "id": "doc1",
       "brand": "锐捷 Ruijie",
-      "model": "RG-S6120 / S6100",
-      "title": "交换机配置指南 · RGOS 12.6(4)B0102、P1、P2",
+      "model": "RG-S6120 / RG-S6100 · RGOS 12.6(4)B0102、B0102P1、B0102P2",
+      "title": "交换机配置指南 · V2.0",
       "kind": "配置指南",
       "url": "https://www.ruijie.com.cn/fw/wd/930447",
       "notes": [
@@ -797,7 +797,11 @@
           "对照文档标题中的完整软件分支和补丁号。按端口类型、VLAN、链路聚合及生成树分册检查配置，跨型号使用前核对支持范围。"
         ]
       ],
-      "topics": []
+      "topics": [
+        "配置分册",
+        "B0102P1",
+        "B0102P2"
+      ]
     },
     {
       "id": "doc2",
@@ -1029,6 +1033,384 @@
         ]
       ],
       "topics": []
+    },
+    {
+      "id": "SICOM6800-D",
+      "brand": "东土 Kyland",
+      "model": "SICOM6800-D",
+      "title": "三层工业交换机 · 安装与 Web 操作",
+      "kind": "手册目录",
+      "url": "https://www.kyland.com/Products/SICOM6800D.html#download",
+      "notes": [
+        [
+          "硬件安装 V1.0",
+          "这款导轨式交换机配有 4 个千兆 SFP 光口和 8 个自适应千兆电口。在 Download 区查 Hardware Installation Manual，按面板图核对光电端口和接线。"
+        ],
+        [
+          "Web 操作 V1.0-R",
+          "在同页查 Web Operation Manual。排查冗余链路时，先记录现场使用的环网协议和端口角色，再对照 DT-Ring、DRP/DHP 或生成树设置。下载可能需要厂商账号。"
+        ]
+      ],
+      "topics": [
+        "工业环网",
+        "DT-Ring",
+        "DRP",
+        "DHP",
+        "RSTP",
+        "SFP"
+      ]
+    },
+    {
+      "id": "SICOM3000L",
+      "brand": "东土 Kyland",
+      "model": "SICOM3000L",
+      "title": "二层导轨交换机 · 端口选型",
+      "kind": "产品资料",
+      "url": "https://www.kyland.com/Products/SICOM3000L.html",
+      "notes": [
+        [
+          "端口组合",
+          "官网列出 4 个 SFP 口搭配 8 或 16 个电口的选项。按完整订货号核对面板和供电规格，在 Download 区查 Datasheet。与 SICOM3000A 型号不同。"
+        ]
+      ],
+      "topics": [
+        "工业以太网",
+        "导轨",
+        "SFP",
+        "Datasheet"
+      ]
+    },
+    {
+      "id": "hw-qinq",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科",
+      "title": "QinQ 双层 VLAN 标签",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/QinQ.html",
+      "notes": [
+        [
+          "阅读要点",
+          "先画出报文在用户侧与运营商侧的标签变化。内层标识用户 VLAN，外层用于承载网络转发。新增标签后还要核对沿途可接受的帧长。"
+        ]
+      ],
+      "topics": [
+        "802.1Q",
+        "内层标签",
+        "外层标签"
+      ]
+    },
+    {
+      "id": "hw-bfd",
+      "brand": "华为 Huawei",
+      "model": "华为技术百科",
+      "title": "BFD 双向转发检测",
+      "kind": "技术导读",
+      "url": "https://info.support.huawei.com/info-finder/encyclopedia/zh/BFD.html",
+      "notes": [
+        [
+          "阅读要点",
+          "分别确认检测会话和关联的路由协议。BFD 负责发现转发路径故障，具体切换行为由使用该会话的协议决定。"
+        ]
+      ],
+      "topics": [
+        "会话",
+        "故障检测",
+        "路由收敛"
+      ]
+    },
+    {
+      "id": "h3c-5130ei-35-irf",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX · 6W100",
+      "title": "IRF 堆叠配置",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413082_30005_0.htm",
+      "notes": [
+        [
+          "章节导读",
+          "先将成员编号、物理链路和逻辑 IRF 端口画成对应表。堆叠链路与 MAD 检测各有用途，核对分裂检测时要单独检查检测路径。"
+        ]
+      ],
+      "topics": [
+        "成员编号",
+        "IRF 端口",
+        "MAD",
+        "分裂检测"
+      ]
+    },
+    {
+      "id": "h3c-5130ei-35-mac",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX · 6W100",
+      "title": "MAC 地址表配置",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413088_30005_0.htm",
+      "notes": [
+        [
+          "章节导读",
+          "以 VLAN 和 MAC 地址一起定位转发表项。对比表项类型、出接口及学习时间，静态绑定和动态学习需要分别核对。"
+        ]
+      ],
+      "topics": [
+        "动态学习",
+        "静态表项",
+        "老化时间"
+      ]
+    },
+    {
+      "id": "h3c-5130ei-35-qinq",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX · 6W100",
+      "title": "QinQ 配置",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413095_30005_0.htm",
+      "notes": [
+        [
+          "章节导读",
+          "按接入方向记录内外层 VLAN。对照设备解析标签的 TPID 与对端设置，再核对外层 VLAN 的端口成员关系。"
+        ]
+      ],
+      "topics": [
+        "双层标签",
+        "802.1Q",
+        "TPID"
+      ]
+    },
+    {
+      "id": "h3c-5130ei-35-dhcp",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX · 6W100",
+      "title": "DHCP 配置",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413106_30005_0.htm",
+      "notes": [
+        [
+          "章节导读",
+          "按客户端、服务器或中继角色选章节。地址分配异常时，核对地址池网段、中继路径和 Snooping 信任端口，避免混淆不同功能的职责。"
+        ]
+      ],
+      "topics": [
+        "地址池",
+        "DHCP 中继",
+        "DHCP Snooping"
+      ]
+    },
+    {
+      "id": "h3c-5130ei-35-route",
+      "brand": "华三 H3C",
+      "model": "S5130-EI · Release 35XX · 6W100",
+      "title": "IPv4 静态路由配置",
+      "kind": "配置指南",
+      "url": "https://www.h3c.com/cn/d_202106/1413118_30005_0.htm",
+      "notes": [
+        [
+          "章节导读",
+          "区分具体网段与缺省路由，先核对目的地址与掩码，再确认下一跳可达。配置存在时还需查看路由表是否实际选用该路径。"
+        ]
+      ],
+      "topics": [
+        "目的网段",
+        "下一跳",
+        "缺省路由",
+        "优先级"
+      ]
+    },
+    {
+      "id": "rg-83266",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6120 系列",
+      "title": "硬件安装手册 · V1.4",
+      "kind": "硬件手册",
+      "url": "https://www.ruijie.com.cn/fw/wd/83266",
+      "notes": [
+        [
+          "安装前核对",
+          "该系列包含不同速率和接口组合。按设备铭牌选取面板图，分别记录业务口、上联口与电源模块位置，核对光模块和散热空间。"
+        ]
+      ],
+      "topics": [
+        "机架",
+        "供电",
+        "光口",
+        "上联"
+      ]
+    },
+    {
+      "id": "rg-930439",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6120 / RG-S6100 · RGOS 12.6(4)B0102、B0102P1、B0102P2",
+      "title": "Web 管理手册 · V2.0",
+      "kind": "操作手册",
+      "url": "https://www.ruijie.com.cn/fw/wd/930439",
+      "notes": [
+        [
+          "版本提示",
+          "界面操作前先核对当前版本和管理路径。若接入口承担管理流量，调整 VLAN 前应确认仍有可用的管理通道。"
+        ]
+      ],
+      "topics": [
+        "RGOS",
+        "B0102",
+        "操作手册"
+      ]
+    },
+    {
+      "id": "rg-930446",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6120 / RG-S6100 · RGOS 12.6(4)B0102、B0102P1、B0102P2",
+      "title": "命令参考 · V2.0",
+      "kind": "命令参考",
+      "url": "https://www.ruijie.com.cn/fw/wd/930446",
+      "notes": [
+        [
+          "版本提示",
+          "与相同分支的 V2.0 配置指南配套查阅。先确认命令模式及参数取值，再比较当前配置和缺省行为。"
+        ]
+      ],
+      "topics": [
+        "RGOS",
+        "B0102",
+        "命令参考"
+      ]
+    },
+    {
+      "id": "rg-931399",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6120 / RG-S6100 · RGOS 12.6(4)B0103",
+      "title": "配置指南 · V1.0",
+      "kind": "配置指南",
+      "url": "https://www.ruijie.com.cn/fw/wd/931399",
+      "notes": [
+        [
+          "版本提示",
+          "B0103 单独发布了配置指南。先确认设备版本后缀，再结合该分支的命令参考核对接口类型、功能条件和配置顺序。"
+        ]
+      ],
+      "topics": [
+        "RGOS",
+        "B0103",
+        "配置指南"
+      ]
+    },
+    {
+      "id": "rg-931403",
+      "brand": "锐捷 Ruijie",
+      "model": "RG-S6120 / RG-S6100 · RGOS 12.6(4)B0103",
+      "title": "命令参考 · V1.0",
+      "kind": "命令参考",
+      "url": "https://www.ruijie.com.cn/fw/wd/931403",
+      "notes": [
+        [
+          "版本提示",
+          "适用于 B0103 分支。查命令时同时记录视图、参数和缺省值，避免把 B0102 补丁分支中的示例直接套用。"
+        ]
+      ],
+      "topics": [
+        "RGOS",
+        "B0103",
+        "命令参考"
+      ]
+    },
+    {
+      "id": "c9500-cr-26.x.x",
+      "brand": "思科 Cisco",
+      "model": "Catalyst 9500 · IOS XE 26.x.x",
+      "title": "命令参考 · Command Reference",
+      "kind": "命令参考",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/26-x/command_reference/b_26x_9500_cr.html",
+      "notes": [
+        [
+          "查阅顺序",
+          "该版本按功能列出命令。查端口成员关系时先看 VLAN Commands，查三层选路时转到 IP Routing Commands。命令语法和适用条件以运行中的 26.x.x 分支为准。"
+        ]
+      ],
+      "topics": [
+        "VLAN",
+        "Layer 2",
+        "Layer 3",
+        "IP Routing",
+        "QoS"
+      ]
+    },
+    {
+      "id": "c9500-cr-17.18.x",
+      "brand": "思科 Cisco",
+      "model": "Catalyst 9500 · IOS XE 17.18.x",
+      "title": "命令参考 · Command Reference",
+      "kind": "命令参考",
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9500/software/release/17-18/command_reference/b_1718_9500_cr.html",
+      "notes": [
+        [
+          "查阅顺序",
+          "该版本按功能列出命令。查端口成员关系时先看 VLAN Commands，查三层选路时转到 IP Routing Commands。命令语法和适用条件以运行中的 17.18.x 分支为准。"
+        ]
+      ],
+      "topics": [
+        "VLAN",
+        "Layer 2",
+        "Layer 3",
+        "IP Routing",
+        "QoS"
+      ]
+    },
+    {
+      "id": "omada-13183",
+      "brand": "普联 TP-Link Omada",
+      "model": "Omada 交换机 · Controller V5.9 及以上",
+      "title": "VLAN 接口与静态路由",
+      "kind": "配置指南",
+      "url": "https://support.omadanetworks.com/us/document/13183/",
+      "notes": [
+        [
+          "适用范围",
+          "适用于文档列出的 Smart、L2+ 和 L3 系列。先把 VLAN 接口地址和直连网段对应起来，再核对静态路由下一跳和返回路径。"
+        ]
+      ],
+      "topics": [
+        "Smart",
+        "L2+",
+        "L3",
+        "下一跳"
+      ]
+    },
+    {
+      "id": "omada-13215",
+      "brand": "普联 TP-Link Omada",
+      "model": "Omada 交换机 · Controller V6.0 及以上",
+      "title": "控制器模式下的 802.1Q VLAN",
+      "kind": "配置指南",
+      "url": "https://support.omadanetworks.com/us/document/13215/",
+      "notes": [
+        [
+          "适用范围",
+          "从控制器的网络定义查到端口配置，逐跳核对终端接入口与上联口的标签处理。请先确认机型列在 Requirements 中。"
+        ]
+      ],
+      "topics": [
+        "端口配置",
+        "标签",
+        "PVID"
+      ]
+    },
+    {
+      "id": "omada-13247",
+      "brand": "普联 TP-Link Omada",
+      "model": "Omada 交换机 · Controller V5.0 及以上",
+      "title": "LLDP 与 LLDP-MED 配置",
+      "kind": "配置指南",
+      "url": "https://support.omadanetworks.com/us/document/13247/",
+      "notes": [
+        [
+          "适用范围",
+          "适用于 L2+ 和 L3 交换机。先核对 LLDP 邻居，再查 LLDP-MED 公告给终端的策略。普通邻居可见不代表终端已采用语音策略。"
+        ]
+      ],
+      "topics": [
+        "L2+",
+        "L3",
+        "邻居发现",
+        "语音终端"
+      ]
     }
   ]
 }
